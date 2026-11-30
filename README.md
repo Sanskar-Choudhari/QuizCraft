@@ -1,2 +1,33 @@
-# QuizCraft
-**QuizCraft is a Python-based Flashcard &amp; Quiz Trainer** that helps users test and improve their knowledge through interactive quizzes. Features include randomized questions, category-based decks, score tracking, saved progress, online quiz API integration, and a Flask-powered web interface.
+
+# QuizCraft :- Flashcard & Quiz Trainer
+
+## About
+QuizCraft is a Python terminal-based quiz application.
+
+## Features
+- Loads questions from a text file
+- Random question order
+- Checks answers without case sensitivity
+- Calculates scores and percentages
+- Displays incorrect answers
+- Supports playing again
+
+## Requirements
+- Python 3.x
+
+## How to Run
+
+1. Download or clone this repository.
+2. Open the project folder.
+3. Run:
+
+   python quiz.py
+
+## How to Add Questions
+
+Open questions.txt and add questions in this format:
+
+Question|Answer
+
+Example:
+What is Python?|Programming Language
