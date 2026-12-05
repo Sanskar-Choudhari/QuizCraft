@@ -4,7 +4,7 @@ Which language is used for AI?|Python
 What does CPU stand for?|Central Processing Unit
 What does HTML stand for?|HyperText Markup Language
 Which planet is known as the Red Planet?|Mars
-What is the extension of Python files?|.py
+What is the extension of Python files?|Python
 Who developed Python?|Guido van Rossum
 What does RAM stand for?|Random Access Memory
 Which keyword defines a function in Python?|def
