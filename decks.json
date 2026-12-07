@@ -1,0 +1,37 @@
+
+{
+  "Python": [
+    {
+      "text": "Which keyword defines a function?",
+      "answer": "B",
+      "choices": [
+        "A) class",
+        "B) def",
+        "C) return",
+        "D) import"
+      ]
+    },
+    {
+      "text": "Which data type stores True or False?",
+      "answer": "C",
+      "choices": [
+        "A) String",
+        "B) List",
+        "C) Boolean",
+        "D) Dictionary"
+      ]
+    }
+  ],
+  "DBMS": [
+    {
+      "text": "What does SQL stand for?",
+      "answer": "A",
+      "choices": [
+        "A) Structured Query Language",
+        "B) Simple Question Language",
+        "C) System Query List",
+        "D) Standard Queue Language"
+      ]
+    }
+  ]
+}
