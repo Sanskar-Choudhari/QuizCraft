@@ -17,3 +17,15 @@ def load_progress():
 
     with open(PROGRESS_FILE, "r", encoding="utf-8") as file:
         return json.load(file)
+
+
+def save_progress(name, result):
+    progress = load_progress()
+
+    progress.setdefault(name, [])
+
+    result["date"] = datetime.now().isoformat()
+    progress[name].append(result)
+
+    with open(PROGRESS_FILE, "w", encoding="utf-8") as file:
+        json.dump(progress, file, indent=4)
