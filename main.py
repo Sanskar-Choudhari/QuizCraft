@@ -13,4 +13,21 @@ def main():
 
         choice = input("Choose option: ")
 
-        
+        if choice == "1":
+            data = load_decks()
+
+            print("\nAvailable decks:")
+            for deck_name in data:
+                print("-", deck_name)
+
+            selected = input("Enter deck name: ")
+
+            if selected not in data:
+                print("Deck not found!")
+                continue
+
+            deck = Deck(selected, data[selected])
+            session = QuizSession(deck)
+            result = session.play()
+
+            save_progress(name, result)
