@@ -31,3 +31,34 @@ def main():
             result = session.play()
 
             save_progress(name, result)
+
+        elif choice == "2":
+            progress = load_progress()
+            records = progress.get(name, [])
+
+            if not records:
+                print("No quiz history yet.")
+                continue
+
+            stats = {}
+
+            for record in records:
+                deck_name = record["deck"]
+                stats.setdefault(deck_name, [])
+                stats[deck_name].append(record)
+
+            for deck_name, attempts in stats.items():
+                best = max(
+                    r["score"] / r["total"] * 100
+                    if r["total"] else 0
+                    for r in attempts
+                )
+
+                print(f"\n{deck_name}")
+                print("Attempts:", len(attempts))
+                print(f"Best score: {best:.2f}%")
+
+        elif choice == "3":
+            print("Thank you for using QuizCraft!")
+            break
+
