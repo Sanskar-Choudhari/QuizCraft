@@ -1,3 +1,4 @@
+
 from models import Deck, QuizSession
 from storage import load_decks, save_progress, load_progress
 
@@ -61,4 +62,7 @@ def main():
         elif choice == "3":
             print("Thank you for using QuizCraft!")
             break
+
+        else:
+            print("Invalid choice!")
 
