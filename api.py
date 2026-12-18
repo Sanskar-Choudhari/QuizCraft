@@ -14,3 +14,14 @@ def fetch_questions(amount, difficulty=None):
 
     if difficulty:
         params["difficulty"] = difficulty
+
+    try:
+        response = requests.get(
+            url,
+            params=params,
+            timeout=10
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
