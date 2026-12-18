@@ -33,3 +33,32 @@ def fetch_questions(amount, difficulty=None):
             return []
 
         questions = []
+        
+        for item in data["results"]:
+            correct = html.unescape(item["correct_answer"])
+
+            incorrect = [
+                html.unescape(a)
+                for a in item["incorrect_answers"]
+            ]
+
+            choices = incorrect + [correct]
+            random.shuffle(choices)
+
+            letters = ["A", "B", "C", "D"]
+            correct_letter = letters[choices.index(correct)]
+
+            formatted_choices = [
+                f"{letter}) {choice}"
+                for letter, choice in zip(letters, choices)
+            ]
+
+            question = Question(
+                html.unescape(item["question"]),
+                correct_letter,
+                formatted_choices
+            )
+
+            questions.append(question)
+
+        return questions
