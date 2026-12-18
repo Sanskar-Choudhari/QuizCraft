@@ -33,7 +33,7 @@ def fetch_questions(amount, difficulty=None):
             return []
 
         questions = []
-        
+
         for item in data["results"]:
             correct = html.unescape(item["correct_answer"])
 
@@ -62,3 +62,7 @@ def fetch_questions(amount, difficulty=None):
             questions.append(question)
 
         return questions
+
+    except requests.RequestException:
+        print("Internet unavailable. Use your local decks instead.")
+        return []
