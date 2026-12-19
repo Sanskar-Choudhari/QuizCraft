@@ -65,12 +65,12 @@ def main():
             break
 
         elif choice == "4":
-    amount = int(input("Number of questions: "))
-    difficulty = input(
-        "Difficulty (easy/medium/hard): "
-    ).lower()
-
-    questions = fetch_questions(amount, difficulty)
+            amount = int(input("Number of questions: "))
+            difficulty = input(
+                "Difficulty (easy/medium/hard): "
+            ).lower()
+        
+            questions = fetch_questions(amount, difficulty)
 
             if questions:
                     online_deck = Deck("Online Quiz", [])
@@ -79,8 +79,8 @@ def main():
                     session = QuizSession(online_deck)
                     result = session.play()
                     save_progress(name, result)
-                else:
-                    print("Please use your local decks instead.")
+            else:
+                print("Please use your local decks instead.")
 
         else:
             print("Invalid choice!")
