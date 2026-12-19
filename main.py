@@ -11,6 +11,7 @@ def main():
         print("1. Choose deck and play")
         print("2. View my stats")
         print("3. Quit")
+        print("4. Online Quiz")
 
         choice = input("Choose option: ")
 
