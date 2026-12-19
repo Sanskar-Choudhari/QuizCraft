@@ -72,6 +72,15 @@ def main():
 
     questions = fetch_questions(amount, difficulty)
 
+            if questions:
+                    online_deck = Deck("Online Quiz", [])
+                    online_deck.questions = questions
+
+                    session = QuizSession(online_deck)
+                    result = session.play()
+                    save_progress(name, result)
+                else:
+                    print("Please use your local decks instead.")
 
         else:
             print("Invalid choice!")
