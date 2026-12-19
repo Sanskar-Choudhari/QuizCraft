@@ -1,7 +1,7 @@
 
 from models import Deck, QuizSession
 from storage import load_decks, save_progress, load_progress
-
+from api import fetch_questions
 
 def main():
     name = input("Enter your name: ")
