@@ -64,6 +64,15 @@ def main():
             print("Thank you for using QuizCraft!")
             break
 
+        elif choice == "4":
+    amount = int(input("Number of questions: "))
+    difficulty = input(
+        "Difficulty (easy/medium/hard): "
+    ).lower()
+
+    questions = fetch_questions(amount, difficulty)
+
+
         else:
             print("Invalid choice!")
 
