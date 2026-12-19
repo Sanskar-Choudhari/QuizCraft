@@ -1,7 +1,7 @@
 
 from models import Deck, QuizSession
 from storage import load_decks, save_progress, load_progress
-
+from api import fetch_questions
 
 def main():
     name = input("Enter your name: ")
@@ -11,6 +11,7 @@ def main():
         print("1. Choose deck and play")
         print("2. View my stats")
         print("3. Quit")
+        print("4. Online Quiz")
 
         choice = input("Choose option: ")
 
@@ -62,6 +63,24 @@ def main():
         elif choice == "3":
             print("Thank you for using QuizCraft!")
             break
+
+        elif choice == "4":
+    amount = int(input("Number of questions: "))
+    difficulty = input(
+        "Difficulty (easy/medium/hard): "
+    ).lower()
+
+    questions = fetch_questions(amount, difficulty)
+
+            if questions:
+                    online_deck = Deck("Online Quiz", [])
+                    online_deck.questions = questions
+
+                    session = QuizSession(online_deck)
+                    result = session.play()
+                    save_progress(name, result)
+                else:
+                    print("Please use your local decks instead.")
 
         else:
             print("Invalid choice!")
