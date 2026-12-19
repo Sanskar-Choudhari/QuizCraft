@@ -70,7 +70,7 @@ def main():
                 "Difficulty (easy/medium/hard): "
             ).lower()
 
-    questions = fetch_questions(amount, difficulty)
+            questions = fetch_questions(amount, difficulty)
 
             if questions:
                     online_deck = Deck("Online Quiz", [])
