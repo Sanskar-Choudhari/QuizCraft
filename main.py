@@ -65,10 +65,10 @@ def main():
             break
 
         elif choice == "4":
-        amount = int(input("Number of questions: "))
-        difficulty = input(
-            "Difficulty (easy/medium/hard): "
-        ).lower()
+            amount = int(input("Number of questions: "))
+            difficulty = input(
+                "Difficulty (easy/medium/hard): "
+            ).lower()
 
     questions = fetch_questions(amount, difficulty)
 
