@@ -51,3 +51,20 @@ def play(deck):
         return redirect(url_for("result"))
 
     return redirect(url_for("play", deck=deck))
+
+@app.route("/question/<deck>")
+def question(deck):
+    data = load_decks()
+    questions = data[deck]
+    number = session.get("question_number", 0)
+
+    if number >= len(questions):
+        return redirect(url_for("result"))
+
+    return render_template(
+        "quiz.html",
+        question=questions[number],
+        number=number + 1,
+        total=len(questions),
+        deck=deck
+    )
