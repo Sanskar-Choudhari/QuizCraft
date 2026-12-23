@@ -68,3 +68,29 @@ def question(deck):
         total=len(questions),
         deck=deck
     )
+
+@app.route("/result")
+def result():
+    deck = session.get("deck")
+    data = load_decks()
+
+    total = len(data.get(deck, []))
+    score = session.get("score", 0)
+
+    result_data = {
+        "deck": deck,
+        "score": score,
+        "total": total
+    }
+
+    save_progress(
+        session.get("player", "Guest"),
+        result_data
+    )
+
+    return render_template(
+        "result.html",
+        score=score,
+        total=total,
+        mistakes=session.get("mistakes", [])
+    )
