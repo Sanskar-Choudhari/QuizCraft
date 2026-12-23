@@ -14,3 +14,40 @@ app.secret_key = "change-this-to-a-random-secret"
 def home():
     decks = load_decks()
     return render_template("index.html", decks=decks)
+
+@app.route("/play/<deck>", methods=["GET", "POST"])
+def play(deck):
+    data = load_decks()
+
+    if deck not in data:
+        return "Deck not found", 404
+
+    if request.method == "GET":
+        session["deck"] = deck
+        session["question_number"] = 0
+        session["score"] = 0
+        session["mistakes"] = []
+        return redirect(url_for("play", deck=deck))
+
+    questions = data[deck]
+    number = session.get("question_number", 0)
+
+    if number >= len(questions):
+        return redirect(url_for("result"))
+
+    question = questions[number]
+    answer = request.form.get("answer", "").strip()
+
+    if answer.lower() == question["answer"].strip().lower():
+        session["score"] = session.get("score", 0) + 1
+    else:
+        mistakes = session.get("mistakes", [])
+        mistakes.append(question)
+        session["mistakes"] = mistakes
+
+    session["question_number"] = number + 1
+
+    if number + 1 >= len(questions):
+        return redirect(url_for("result"))
+
+    return redirect(url_for("play", deck=deck))
