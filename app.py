@@ -95,7 +95,7 @@ def result():
         mistakes=session.get("mistakes", [])
     )
 
-    @app.route("/stats")
+@app.route("/stats")
 def stats():
     progress = load_progress()
     player = session.get("player", "Guest")
