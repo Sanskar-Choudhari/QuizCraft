@@ -94,3 +94,17 @@ def result():
         total=total,
         mistakes=session.get("mistakes", [])
     )
+
+    @app.route("/stats")
+def stats():
+    progress = load_progress()
+    player = session.get("player", "Guest")
+
+    return render_template(
+        "stats.html",
+        records=progress.get(player, [])
+    )
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
