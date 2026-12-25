@@ -1,0 +1,19 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Statistics</title>
+</head>
+<body>
+    <h1>Your Statistics</h1>
+
+    {% for record in records %}
+        <p>
+            Deck: {{ record.deck }}
+            Score: {{ record.score }} / {{ record.total }}
+        </p>
+    {% endfor %}
+
+    <a href="/">Home</a>
+</body>
+</html>
