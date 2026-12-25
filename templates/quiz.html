@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Question</title>
+</head>
+<body>
+    <h1>QuizCraft</h1>
+
+    <p>Question {{ number }} of {{ total }}</p>
+
+    <h2>{{ question.text }}</h2>
+
+    <form method="POST" action="{{ url_for('play', deck=deck) }}">
+        {% for choice in question.choices %}
+            <p>
+                <label>
+                    <input type="radio" name="answer"
+                           value="{{ choice[0] }}" required>
+                    {{ choice }}
+                </label>
+            </p>
+        {% endfor %}
+
+        <button type="submit">Submit Answer</button>
+    </form>
+</body>
+</html>
