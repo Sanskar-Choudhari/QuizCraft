@@ -100,9 +100,7 @@ QuizCraft/
 ├── api_quiz.py
 ├── questions.txt
 ├── decks.json
-├── progress.json
-└── README.md
-```
+├── progress.json```
 
 *The file structure may vary depending on your implementation.*
 
