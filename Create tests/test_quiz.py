@@ -8,6 +8,7 @@ def test_answer_checking():
     assert q.check(" Delhi ")
     assert not q.check("Mumbai")
 
+
 def test_multiple_choice():
     q = Question(
         "Which keyword defines a function?",
@@ -30,3 +31,19 @@ def test_deck_loading():
     assert deck.name == "Python"
     assert len(deck.questions) == 1
 
+
+def test_api_question_conversion():
+    from html import unescape
+
+    sample = {
+        "question": "What does &quot;CPU&quot; mean?",
+        "answer": "Central Processing Unit"
+    }
+
+    q = Question(
+        unescape(sample["question"]),
+        sample["answer"]
+    )
+
+    assert q.text == 'What does "CPU" mean?'
+    assert q.check("Central Processing Unit")
