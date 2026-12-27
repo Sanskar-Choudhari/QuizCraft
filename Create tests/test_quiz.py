@@ -8,3 +8,13 @@ def test_answer_checking():
     assert q.check(" Delhi ")
     assert not q.check("Mumbai")
 
+def test_multiple_choice():
+    q = Question(
+        "Which keyword defines a function?",
+        "B",
+        ["A) class", "B) def", "C) return", "D) import"]
+    )
+
+    assert q.check("B")
+    assert not q.check("A")
+
