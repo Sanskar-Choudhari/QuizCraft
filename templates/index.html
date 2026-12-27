@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QuizCraft</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Welcome to QuizCraft</h1>
+
+    <h2>Choose Your Deck</h2>
+
+    {% for deck in decks %}
+        <p>
+            <a href="{{ url_for('question', deck=deck) }}">
+                {{ deck }}
+            </a>
+        </p>
+    {% endfor %}
+
+    <a href="/stats">View Statistics</a>
+</body>
+</html>

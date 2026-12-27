@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Results</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Your Results</h1>
+
+    <h2>Score: {{ score }} / {{ total }}</h2>
+
+    <h3>Questions to Review</h3>
+
+    {% for mistake in mistakes %}
+        <p>{{ mistake.text }}</p>
+        <p>Correct answer: {{ mistake.answer }}</p>
+    {% endfor %}
+
+    <a href="/">Back to Home</a>
+</body>
+</html>
