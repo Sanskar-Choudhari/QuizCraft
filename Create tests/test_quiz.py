@@ -18,3 +18,15 @@ def test_multiple_choice():
     assert q.check("B")
     assert not q.check("A")
 
+
+def test_deck_loading():
+    deck = Deck("Python", [
+        {
+            "text": "What is Python?",
+            "answer": "Language"
+        }
+    ])
+
+    assert deck.name == "Python"
+    assert len(deck.questions) == 1
+
