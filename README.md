@@ -1,92 +1,102 @@
 # QuizCraft – Flashcard & Quiz Trainer
 
-QuizCraft is a Python-based Flashcard and Quiz Trainer developed as part of the SkillMe Python Development Internship. The project helps users improve their knowledge through interactive quizzes, category-based questions, score tracking, and online quiz questions.
+QuizCraft is a Python-based Flashcard and Quiz Trainer developed as part of the SkillMe internship project. It helps users test and improve their knowledge through interactive quizzes, category-based questions, score tracking, and online quiz integration.
 
-This project is developed step by step over different weeks, adding new features and improving the application.
+The project is developed over four weeks, starting with a basic command-line quiz application and gradually adding quiz management, API integration, and a web-based interface.
 
 ## Project Development
 
 ### Week 1 – Basic Quiz Application
 
-In Week 1, I developed a basic terminal-based quiz application using Python.
+In Week 1, a basic command-line quiz application was developed using Python.
 
 **Features:**
-- Load questions from a text file.
-- Display questions one by one.
-- Randomize the order of questions.
-- Accept answers from users.
-- Check answers and calculate scores.
-- Display the final score.
-- Show incorrect answers.
+- Displays questions to the user.
+- Loads questions from a text file.
+- Randomizes the order of questions.
+- Accepts and checks user answers.
+- Calculates and displays the final score.
+- Shows incorrect answers for review.
 
-**Concepts learned:**
+**Concepts Used:**
 - Python basics
 - Variables and data types
 - Conditional statements
-- Loops
-- Functions
+- Loops and functions
 - File handling
 - Random module
 
 ### Week 2 – Object-Oriented Programming and Quiz Management
 
-In Week 2, I improved QuizCraft by using Object-Oriented Programming and adding quiz management features.
+In Week 2, the project was improved using object-oriented programming and quiz management features.
 
 **Features:**
-- Create and manage quiz questions.
-- Organize questions into categories or decks.
-- Support multiple-choice questions.
-- Randomize questions during quizzes.
-- Track player scores and attempts.
-- Save quiz progress using JSON files.
-- Display player statistics and best scores.
+- Organizes questions into categories or decks.
+- Supports multiple-choice questions.
+- Uses classes and objects to manage quiz data.
+- Randomizes questions during quizzes.
+- Tracks player scores and quiz attempts.
+- Saves progress using JSON files.
+- Displays player statistics and best scores.
 
-**Concepts learned:**
-- Classes and objects
+**Concepts Used:**
 - Object-Oriented Programming (OOP)
+- Classes and objects
 - Lists and dictionaries
 - JSON data handling
-- Data storage
-- Code organization and reusability
+- File storage
+- Code organization
 
 ### Week 3 – Online Quiz API Integration
 
-In Week 3, I extended QuizCraft by integrating the Open Trivia Database API to fetch quiz questions from an online source.
+In Week 3, online quiz functionality was introduced using the Open Trivia Database (Open Trivia DB) API.
 
 **Features:**
-- Fetch quiz questions from Open Trivia DB.
-- Process API responses in JSON format.
-- Display online multiple-choice questions.
-- Accept user answers.
-- Calculate quiz scores.
-- Handle API errors and connection problems.
-- Combine online questions with existing quiz functionality.
+- Fetches quiz questions from an online API.
+- Retrieves multiple-choice questions.
+- Processes API responses in JSON format.
+- Displays online questions to the user.
+- Accepts answers and calculates scores.
+- Handles API and connection errors.
+- Extends the quiz experience with online questions.
 
-**Concepts learned:**
+**Concepts Used:**
 - API integration
-- HTTP requests using Python
-- Requests library
+- HTTP requests
+- Python Requests library
 - JSON response handling
 - Exception handling
-- Working with external data sources
+- Working with external data
+
+### Week 4 – Flask Web Application and Testing
+
+In Week 4, the project is extended into a web-based quiz application using Flask.
+
+**Features:**
+- Creates a web interface for QuizCraft.
+- Allows users to access quizzes through a browser.
+- Displays quiz questions and answer options on web pages.
+- Processes user answers.
+- Displays quiz results and scores.
+- Connects the web interface with the quiz functionality.
+- Tests application features and fixes errors.
+
+**Concepts Used:**
+- Flask framework
+- Web application development
+- HTML and CSS
+- Python routing
+- Frontend and backend integration
+- Application testing and debugging
 
 ## Technologies Used
 
-- Python 3
-- Object-Oriented Programming
-- JSON
-- File Handling
-- Random Module
-- Requests Library
-- Open Trivia DB API
-
-## API Used
-
-**Open Trivia Database (Open Trivia DB)**
-
-Website: https://opentdb.com/
-
-API documentation: https://opentdb.com/api_config.php
+- **Programming Language:** Python
+- **Web Framework:** Flask
+- **Frontend:** HTML and CSS
+- **Libraries:** Random, JSON, Requests
+- **Data Storage:** Text files and JSON files
+- **Online API:** Open Trivia Database (Open Trivia DB)
 
 ## Project Structure
 
@@ -98,71 +108,97 @@ QuizCraft/
 ├── models.py
 ├── storage.py
 ├── api_quiz.py
+├── app.py
+├── templates/
+│   ├── index.html
+│   ├── quiz.html
+│   └── result.html
+├── static/
+│   └── style.css
 ├── questions.txt
 ├── decks.json
-├── progress.json```
+├── progress.json
+└── README.md
+```
 
-*The file structure may vary depending on your implementation.*
+*This is an example structure. Update it to match your actual project files.*
 
 ## Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone YOUR_REPOSITORY_URL
 ```
 
-2. Open the project folder:
+### 2. Open the Project Folder
 
 ```bash
 cd QuizCraft
 ```
 
-3. Install the required library:
+### 3. Install Required Libraries
 
 ```bash
-pip install requests
+pip install flask requests
 ```
 
-4. Run the application:
+### 4. Run the Application
+
+For the Flask web application:
+
+```bash
+python app.py
+```
+
+Open the local URL displayed in your terminal in a web browser.
+
+If you want to run the command-line version, use:
 
 ```bash
 python main.py
 ```
 
+*Use the commands that match your actual filenames and application setup.*
+
 ## Learning Outcomes
 
-Through Weeks 1, 2, and 3, I learned:
+Through this project, I learned:
 
-- Building a quiz application using Python.
-- Using loops, functions, and conditional statements.
-- Working with files and JSON data.
-- Applying Object-Oriented Programming.
-- Organizing questions into categories.
-- Tracking quiz scores and player progress.
-- Integrating an external API.
-- Handling errors and processing online data.
+- Python programming fundamentals.
+- Working with loops, functions, and conditional statements.
+- Reading and writing files.
+- Applying object-oriented programming.
+- Organizing questions into categories and decks.
+- Saving and tracking quiz progress using JSON.
+- Integrating external APIs into Python applications.
+- Handling API responses and errors.
+- Developing web applications using Flask.
+- Connecting frontend pages with backend Python code.
+- Testing and debugging application functionality.
+- Managing and documenting a project using GitHub.
 
 ## Future Improvements
 
-- Develop a web interface using Flask.
+- Add user registration and login.
+- Add more quiz categories and question sets.
+- Improve the flashcard review mode.
 - Add a timer for quizzes.
-- Add more quiz categories and difficulty levels.
-- Improve the user interface.
-- Add more performance statistics.
-- Write automated tests.
+- Improve player statistics and progress tracking.
+- Add a leaderboard.
+- Improve the user interface and mobile responsiveness.
 
 ## Internship Details
 
-- **Internship:** SkillMe
-- **Project Name:** QuizCraft – Flashcard & Quiz Trainer
-- **Technology:** Python
-- **Project Weeks Covered:** Week 1, Week 2, and Week 3
-- **Domain:** Python Development
+**Project Name:** QuizCraft – Flashcard & Quiz Trainer  
+**Organization:** SkillMe  
+**Project Duration:** 4 Weeks  
+**Developer:** Sanskar Choudhari  
+**Programming Language:** Python
 
-## Author
+---
 
-**Sanskar Choudhari**
+Thank you for checking out **QuizCraft – Flashcard & Quiz Trainer!**
 
 ---
 
